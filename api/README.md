@@ -4,7 +4,7 @@ This C# Azure Function processes contact form submissions from the Azure Queue a
 
 ## Prerequisites
 
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 - [Azure Functions Core Tools v4](https://learn.microsoft.com/en-us/azure/azure-functions/functions-run-local)
 - Azure Storage Account
 - Azure Communication Services (for email)
@@ -53,7 +53,8 @@ Update `local.settings.json` with your settings:
     "EMAIL_TO_CHEMICALS": "chemicals@carwashtechnologies.com",
     "EMAIL_TO_SERVICE": "service@carwashtechnologies.com",
     "EMAIL_TO_SALES": "sales@carwashtechnologies.com",
-    "AZURE_COMMUNICATION_CONNECTION_STRING": "your_acs_connection_string"
+    "AZURE_COMMUNICATION_CONNECTION_STRING": "your_acs_connection_string",
+    "APPLICATIONINSIGHTS_CONNECTION_STRING": "your_app_insights_connection_string"
   }
 }
 ```
@@ -68,6 +69,9 @@ Set these Application Settings in your Azure Function App:
 - `EMAIL_TO_SERVICE`
 - `EMAIL_TO_SALES`
 - `AZURE_COMMUNICATION_CONNECTION_STRING`
+- `APPLICATIONINSIGHTS_CONNECTION_STRING`
+
+The Function App must use the .NET 10 runtime stack with Azure Functions runtime v4. .NET 10 isn't supported on Linux Consumption; use Flex Consumption or another supported hosting plan.
 
 ## Local Development
 
@@ -232,7 +236,7 @@ The function sends HTML-formatted emails with:
 
 1. Ensure Azurite or Storage Emulator is running
 2. Check `local.settings.json` configuration
-3. Verify .NET 8 SDK is installed
+3. Verify .NET 10 SDK is installed
 4. Run `dotnet --version` to confirm
 
 ## Commands Reference
