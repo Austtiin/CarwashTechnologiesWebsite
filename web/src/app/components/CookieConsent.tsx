@@ -53,8 +53,8 @@ export default function CookieConsent() {
               </h3>
               <p className="text-sm text-slate-300 leading-relaxed max-w-2xl">
                 We use essential cookies to make this site work, plus optional analytics
-                (Google Analytics &amp; Microsoft Clarity) to understand how visitors use the
-                site and improve it. By accepting, you agree to our{' '}
+                (Google Analytics, Microsoft Clarity, and Microsoft Application Insights) to
+                understand how visitors use the site and improve it. By accepting, you agree to our{' '}
                 <Link href="/privacy-policy" className="text-[#f0da11] hover:underline font-medium">
                   Privacy Policy
                 </Link>{' '}

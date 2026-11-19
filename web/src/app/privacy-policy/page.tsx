@@ -152,6 +152,21 @@ export default function PrivacyPolicyPage() {
                 Google Privacy Policy
               </a>.
             </p>
+
+            <h3 className="text-xl font-semibold text-gray-800 mb-3 mt-6">Microsoft Application Insights</h3>
+            <p className="text-gray-700 mb-4">
+              We use Microsoft Application Insights to collect website page-view and performance telemetry.
+              It is only activated after you accept cookies via our consent banner. For more information about
+              how Microsoft handles data, visit the{' '}
+              <a
+                href="https://privacy.microsoft.com/en-us/privacystatement"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 hover:underline"
+              >
+                Microsoft Privacy Statement
+              </a>.
+            </p>
           </section>
 
           <section className="mb-8">

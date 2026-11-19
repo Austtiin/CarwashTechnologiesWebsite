@@ -4,9 +4,42 @@ import Script from 'next/script';
 import { useEffect, useState } from 'react';
 
 const CLARITY_PROJECT_ID = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID || 'w6lf72rvyq';
+const APPLICATION_INSIGHTS_CONNECTION_STRING =
+  process.env.NEXT_PUBLIC_APPLICATIONINSIGHTS_CONNECTION_STRING;
 
 export default function ConditionalAnalytics() {
   const [analyticsConsent, setAnalyticsConsent] = useState(false);
+
+  useEffect(() => {
+    if (!analyticsConsent || !APPLICATION_INSIGHTS_CONNECTION_STRING) {
+      return;
+    }
+
+    let cancelled = false;
+    let applicationInsights: import('@microsoft/applicationinsights-web').ApplicationInsights | undefined;
+
+    void import('@microsoft/applicationinsights-web').then(({ ApplicationInsights }) => {
+      if (cancelled) {
+        return;
+      }
+
+      applicationInsights = new ApplicationInsights({
+        config: {
+          connectionString: APPLICATION_INSIGHTS_CONNECTION_STRING,
+          enableAutoRouteTracking: true,
+          disableAjaxTracking: true,
+          disableFetchTracking: true,
+        },
+      });
+      applicationInsights.loadAppInsights();
+      applicationInsights.trackPageView();
+    });
+
+    return () => {
+      cancelled = true;
+      applicationInsights?.unload(false);
+    };
+  }, [analyticsConsent]);
 
   useEffect(() => {
     // Check if user has consented
