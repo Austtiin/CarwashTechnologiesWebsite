@@ -43,7 +43,7 @@ export default function StatsBand({ heading, badge, stats }: StatsBandProps) {
           )}
           <div
             className={`grid grid-cols-2 ${
-              stats.length >= 4 ? 'sm:grid-cols-4' : 'sm:grid-cols-3'
+              stats.length >= 4 ? 'sm:grid-cols-[repeat(4,auto)]' : 'sm:grid-cols-[repeat(3,auto)]'
             } gap-x-8 gap-y-6 lg:gap-x-10 ${!heading && !badge ? 'w-full' : ''}`}
           >
             {stats.map((s) => (

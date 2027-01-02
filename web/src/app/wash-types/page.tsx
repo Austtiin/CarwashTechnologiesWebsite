@@ -10,10 +10,11 @@ export const metadata: Metadata = {
   keywords: 'types of car washes, gas station carwash types, convenience store wash systems, self service carwash types Minnesota, self serve bay systems, express carwash tunnel, express tunnel wash, touchless carwash systems, in bay automatic carwash, automatic vehicle washes, conveyor tunnel carwash, track wash systems Minnesota, heavy duty truck wash systems, semi truck wash types, fleet wash systems MN, bus wash systems, RV wash equipment, municipal carwash systems, commercial carwash types Minnesota, industrial wash systems, car dealership carwash types, friction carwash systems, gantry wash systems, rollover wash systems, drive through carwash, full service carwash, touchfree carwash, soft touch carwash, high pressure wash systems, carwash equipment types Minnesota',
   alternates: { canonical: '/wash-types' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'Types of Car Washes | Gas Station, Self-Service, Express, Heavy Duty',
     description: 'Complete guide to carwash types: gas station express tunnels, self-service bays, touchless systems, heavy duty truck wash, and commercial systems.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/wash-types',
+    url: 'https://www.carwashtechnologiesmn.com/wash-types',
   },
   twitter: {
     card: 'summary_large_image',

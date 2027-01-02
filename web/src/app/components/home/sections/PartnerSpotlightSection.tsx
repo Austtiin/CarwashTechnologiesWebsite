@@ -40,7 +40,7 @@ export default function PartnerSpotlightSection() {
             <span className="h-px w-8 bg-[#f0da11]" />
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
-            Self-Serve Bays to <span className="text-[#d0b211]">Vacuum Lots</span>
+            Self-Serve Bays to <span className="text-[#7a6a00]">Vacuum Lots</span>
           </h2>
           <p className="text-base sm:text-lg text-gray-600">
             We&apos;ve added D&amp;S Car Wash Supply and Eurovac to our lineup - so the bays, the vacuums, and

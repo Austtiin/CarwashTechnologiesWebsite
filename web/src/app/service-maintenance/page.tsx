@@ -11,10 +11,11 @@ export const metadata: Metadata = {
   keywords: 'car wash service Minnesota, carwash repair MN, carwash maintenance Minnesota, carwash parts supplier MN, priority carwash service Minnesota, emergency carwash repair MN, carwash technician Minnesota, carwash mechanic MN, gas station carwash service, self service carwash repair Minnesota, self serve bay maintenance MN, express carwash service Minnesota, tunnel carwash maintenance MN, automatic carwash repair Minnesota, touchless carwash service, in bay automatic repair MN, truck wash service Minnesota, fleet wash maintenance MN, heavy duty carwash repair, commercial carwash service Minnesota, industrial carwash maintenance, car dealership carwash service MN, preventive maintenance carwash Minnesota, carwash equipment repair MN, carwash parts warehouse Minnesota, carwash parts distributor MN, pump repair Minnesota, Cat Pumps repair MN, Cat Pumps service Minnesota, Cat Pumps parts MN, General Pump repair Minnesota, General Pump service MN, General Pump parts Minnesota, carwash pump repair MN, carwash motor repair Minnesota, carwash conveyor service, carwash gantry repair MN, Belanger service Minnesota, Belanger repair MN, PDQ service Minnesota, PDQ repair MN, PECO service Minnesota, PECO repair MN, Sonnys service Minnesota, Sonnys repair MN, AVW service Minnesota, carwash troubleshooting MN, carwash diagnostics Minnesota, carwash modernization service',
   alternates: { canonical: '/service-maintenance' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'Car Wash Service, Repair & Parts | Priority Emergency Service',
     description: 'Professional car wash service, repair, and parts warehouse. Priority emergency service for gas station, self-service, express tunnel, and all carwash systems.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/service-maintenance',
+    url: 'https://www.carwashtechnologiesmn.com/service-maintenance',
   },
   twitter: {
     card: 'summary_large_image',

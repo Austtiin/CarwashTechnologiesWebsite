@@ -25,7 +25,7 @@ export default function TrustedChemicalPartners({ manufacturers }: TrustedChemic
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
-            Trusted Chemical <span className="text-[#f0da11]">Products</span>
+            Trusted Chemical <span className="text-[#7a6a00]">Products</span>
           </h2>
 
           <p className="text-base sm:text-lg text-gray-600">

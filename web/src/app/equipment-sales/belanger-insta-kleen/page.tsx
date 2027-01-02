@@ -5,18 +5,19 @@ import { Metadata } from 'next';
 import CallToActionNew from '../../components/ui/CallToActionNew';
 
 export const metadata: Metadata = {
-  title: 'Belanger insta-KLEEN™ | Drive-Thru Fleet Car Wash System | Carwash Technologies MN',
+  title: 'Belanger insta-KLEEN™ | Drive-Thru Fleet Car Wash System',
   description:
     'Belanger insta-KLEEN™ fleet wash system - washes a car a minute. Authorized dealer in Minnesota. Ideal for car dealerships, rental agencies, and fleet operators. Bay from 35\' L × 12\' W × 14\' H. Modular, compact, low water usage (36 gal/cycle). Contact Carwash Technologies for installation.',
   keywords:
     'Belanger insta-KLEEN, Belanger Insta-Kleen dealer Minnesota, fleet car wash system Minnesota, car dealership car wash installation, drive-thru fleet wash MN, fleet wash system Minnesota, car wash for car dealership, Belanger dealer MN, fleet wash system dealer, car dealership wash system, automated fleet wash Minnesota, heavy duty fleet wash MN',
   alternates: { canonical: '/equipment-sales/belanger-insta-kleen' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'Belanger insta-KLEEN™ | Drive-Thru Fleet Car Wash System | Carwash Technologies',
     description:
       'Authorized Belanger dealer in Minnesota. insta-KLEEN - a car a minute, 36 gallons per cycle, modular design for car dealerships and fleet operators.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/equipment-sales/belanger-insta-kleen',
+    url: 'https://www.carwashtechnologiesmn.com/equipment-sales/belanger-insta-kleen',
   },
 };
 
@@ -32,7 +33,7 @@ const productSchema = {
     seller: {
       '@type': 'LocalBusiness',
       name: 'Carwash Technologies',
-      url: 'https://www.carwashtechnologies.com',
+      url: 'https://www.carwashtechnologiesmn.com',
       telephone: '+1-612-408-9010',
     },
     availability: 'https://schema.org/InStock',
@@ -266,7 +267,7 @@ export default function BelangerInstaKleenPage() {
               <div className="w-2.5 h-2.5 rounded-full bg-slate-600" />
               <div className="w-2.5 h-2.5 rounded-full bg-slate-600" />
               <div className="w-2.5 h-2.5 rounded-full bg-slate-600" />
-              <span className="ml-2 text-xs text-slate-500 font-mono tracking-wide">Belanger insta-KLEEN™ - System Layout Reference</span>
+              <span className="ml-2 text-xs text-slate-400 font-mono tracking-wide">Belanger insta-KLEEN™ - System Layout Reference</span>
             </div>
             <div className="bg-[#081120] p-4 sm:p-6 overflow-x-auto">
               <svg viewBox="0 0 860 240" xmlns="http://www.w3.org/2000/svg" className="w-full min-w-[560px]" role="img" aria-label="Belanger insta-KLEEN drive-through system layout diagram showing component sequence and dimensions">

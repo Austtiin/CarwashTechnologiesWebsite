@@ -9,11 +9,12 @@ export const metadata: Metadata = {
     'car wash chemical suppliers Minnesota, car wash chemical manufacturers, car wash chemicals supplier, car wash chemical distributors, car wash chemical sales, truck wash chemicals Minnesota, tunnel wash chemistry MN',
   alternates: { canonical: '/car-wash-chemical-suppliers-minnesota' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'Car Wash Chemical Suppliers Minnesota | Midwest Delivery',
     description:
       'Midwest chemical supply programs for in-bay, tunnel, self-serve, fleet, and truck wash operations.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/car-wash-chemical-suppliers-minnesota',
+    url: 'https://www.carwashtechnologiesmn.com/car-wash-chemical-suppliers-minnesota',
   },
   twitter: {
     card: 'summary_large_image',

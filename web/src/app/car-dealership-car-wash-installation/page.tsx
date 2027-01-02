@@ -9,11 +9,12 @@ export const metadata: Metadata = {
     'car dealership car wash installation, dealership wash system, automated car wash machine dealership, dealer wash installation Minnesota, touchless car wash for car dealership, in bay automatic dealership wash',
   alternates: { canonical: '/car-dealership-car-wash-installation' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'Car Dealership Car Wash Installation | Minnesota Midwest',
     description:
       'Turnkey wash installation for dealerships, recon departments, and service-lane wash programs.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/car-dealership-car-wash-installation',
+    url: 'https://www.carwashtechnologiesmn.com/car-dealership-car-wash-installation',
   },
   twitter: {
     card: 'summary_large_image',

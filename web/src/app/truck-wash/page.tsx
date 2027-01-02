@@ -12,10 +12,11 @@ export const metadata: Metadata = {
     'semi truck wash builder Minnesota, heavy duty truck wash systems, fleet wash builder MN, gantry truck wash, drive through truck wash, trailer wash systems, high pressure truck wash Minnesota',
   alternates: { canonical: '/truck-wash' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'Heavy-Duty Vehicle Wash Systems',
     description: 'Touchless gantry and drive-through heavy-duty wash builds for semis, trailers, fleets, and heavy equipment.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/truck-wash',
+    url: 'https://www.carwashtechnologiesmn.com/truck-wash',
   },
 };
 

@@ -83,7 +83,7 @@ export default function ServicesSectionNew() {
             <div className="flex flex-wrap gap-2 mt-5">
               {['Build with confidence', 'Protect your uptime', 'Deliver a better clean'].map((point, index) => (
                 <span key={point} className="inline-flex items-center gap-2 bg-white border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700">
-                  <span className="text-[#8a7b00]">0{index + 1}</span>{point}
+                  <span className="text-[#6b5e00]">0{index + 1}</span>{point}
                 </span>
               ))}
             </div>

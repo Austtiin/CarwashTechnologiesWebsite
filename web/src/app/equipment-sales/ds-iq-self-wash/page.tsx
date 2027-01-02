@@ -5,7 +5,7 @@ import PartnerProductLayout from '../../components/ui/PartnerProductLayout';
 const VENDOR_URL = 'https://dscarwash.com/self-serve-wash-systems/iq-self-wash/';
 
 export const metadata: Metadata = {
-  title: 'D&S IQ Self Wash System | Self-Serve Car Wash Equipment | Carwash Technologies MN',
+  title: 'D&S IQ Self Wash System | Self-Serve Car Wash Equipment',
   description:
     'D&S Car Wash Supply IQ Self Wash - smart, scalable self-serve car wash system for up to 6 bays. Sold, installed, and serviced by Carwash Technologies across Minnesota, North Dakota, South Dakota, and Wisconsin.',
   keywords:
@@ -16,8 +16,8 @@ export const metadata: Metadata = {
     description:
       'Smart, low-labor self-serve car wash system for up to 6 bays - sold, installed, and serviced across MN, ND, SD, and WI.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/equipment-sales/ds-iq-self-wash',
-    images: [{ url: 'https://www.carwashtechnologies.com/imgs/partners/ds-iq-self-serve-bays.webp' }],
+    url: 'https://www.carwashtechnologiesmn.com/equipment-sales/ds-iq-self-wash',
+    images: [{ url: 'https://www.carwashtechnologiesmn.com/imgs/partners/ds-iq-self-serve-bays.webp' }],
   },
 };
 
@@ -28,13 +28,13 @@ const productSchema = {
   description:
     'Scalable self-serve car wash system from D&S Car Wash Supply supporting up to six bays with multi-function high- and low-pressure services, smart payment, and cold weather protection. Available from Carwash Technologies.',
   brand: { '@type': 'Brand', name: 'D&S Car Wash Supply' },
-  image: 'https://www.carwashtechnologies.com/imgs/partners/ds-iq-self-serve-bays.webp',
+  image: 'https://www.carwashtechnologiesmn.com/imgs/partners/ds-iq-self-serve-bays.webp',
   offers: {
     '@type': 'Offer',
     seller: {
       '@type': 'LocalBusiness',
       name: 'Carwash Technologies',
-      url: 'https://www.carwashtechnologies.com',
+      url: 'https://www.carwashtechnologiesmn.com',
       telephone: '+1-612-408-9010',
     },
     availability: 'https://schema.org/InStock',

@@ -1,5 +1,6 @@
 ﻿// AboutPage.tsx
 import { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import GenericHero from '../components/ui/GenericHero';
 import GenericServicesGrid from '../components/ui/GenericServicesGrid';
@@ -7,15 +8,16 @@ import CallToActionNew from '../components/ui/CallToActionNew';
 import StatsBand from '../components/ui/StatsBand';
 
 export const metadata: Metadata = {
-  title: 'About Carwash Technologies | Gas Station, Self-Service & Heavy Duty Carwash Builder',
+  title: { absolute: 'About Carwash Technologies | Gas Station, Self-Service & Heavy Duty Carwash Builder' },
   description: "Minnesota's trusted carwash builder, contractor, parts supplier, and equipment dealer specializing in gas station carwashes, self-service bays, heavy duty truck wash, express tunnels, and commercial systems. 50+ years combined expertise serving MN, ND, SD, and WI.",
   keywords: 'about Carwash Technologies, carwash builder Minnesota, carwash contractor MN, gas station carwash builder, self service carwash parts supplier Minnesota, heavy duty carwash builder, express carwash contractor MN, car wash equipment dealer Minnesota, carwash parts supplier MN, carwash company Minnesota, Midwest carwash company, carwash experts Minnesota, touchless carwash dealer, commercial carwash builder, industrial carwash contractor, authorized Belanger dealer Minnesota, authorized PECO dealer MN, PDQ dealer Minnesota, Sonnys dealer MN, Vertech Labs partner Minnesota, ChemQuest partner MN, Simoniz authorized dealer Minnesota, Cat Pumps dealer MN, General Pump dealer Minnesota, AVW dealer Minnesota, Sota Shine One-Six-Nine, completed flagship carwash project',
   alternates: { canonical: '/about' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'About Carwash Technologies | Gas Station, Self-Service & Heavy Duty Builder',
     description: "Minnesota's trusted carwash builder specializing in gas station carwashes, self-service parts, heavy duty truck wash, and commercial systems.",
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/about',
+    url: 'https://www.carwashtechnologiesmn.com/about',
   },
   twitter: {
     card: 'summary_large_image',
@@ -113,13 +115,10 @@ export default function AboutPage() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="relative overflow-hidden rounded-xl ring-1 ring-white/10 shadow-2xl">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src="/imgs/projects/WLC/Aug-2026/20260810_090658.webp"
                   alt="Sota Shine One-Six-Nine interior during construction"
-                  className="w-full h-auto object-cover"
-                  loading="lazy"
-                />
+                  className="w-full h-auto object-cover" width={1600} height={1200} sizes="(max-width: 1024px) 100vw, 600px" />
                 <div
                   className="absolute bottom-0 inset-x-0 px-5 py-4"
                   style={{ background: 'linear-gradient(to top, #020617 60%, transparent)' }}

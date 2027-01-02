@@ -12,10 +12,11 @@ export const metadata: Metadata = {
     'express carwash builder Minnesota, tunnel carwash chain, dedicated carwash business, multi-site carwash equipment, unlimited wash membership chemistry, high throughput tunnel builder MN',
   alternates: { canonical: '/dedicated-wash-business' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'Express & Tunnel Carwash Build Partner',
     description: 'High-throughput tunnel design, multi-site standardization, and membership-driving chemistry for wash-first operators.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/dedicated-wash-business',
+    url: 'https://www.carwashtechnologiesmn.com/dedicated-wash-business',
   },
 };
 

@@ -6,16 +6,17 @@ import CallToActionNew from '../components/ui/CallToActionNew';
 // Import your PDF list from the JSON file
 import pdfFileList from '../../data/pdf-list.json';
 export const metadata: Metadata = {
-  title: 'Safety Data Sheets (SDS) | Carwash Technologies',
+  title: 'Safety Data Sheets (SDS)',
   description:
     'Download Safety Data Sheets for carwash chemicals supplied by Carwash Technologies in Minnesota - ChemQuest, Vertech Labs, and Simoniz products. Proper handling, safety compliance, and OSHA-required SDS documentation.',
   keywords: 'safety data sheets, SDS Minnesota, carwash chemical SDS, ChemQuest SDS, Vertech Labs SDS, Simoniz SDS, MSDS car wash chemicals, chemical safety Minnesota, car wash product safety, OSHA SDS carwash',
   alternates: { canonical: '/sds' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'Safety Data Sheets (SDS) | Carwash Technologies',
     description: 'Download SDS documents for ChemQuest, Vertech Labs, and Simoniz carwash chemicals served across MN, ND, SD, and WI.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/sds',
+    url: 'https://www.carwashtechnologiesmn.com/sds',
   },
   twitter: {
     card: 'summary_large_image',
@@ -24,160 +25,15 @@ export const metadata: Metadata = {
   },
 };
 
-export interface SDSDocument {
-  id: string;
-  name: string;
-  category: string;
-  manufacturer: string;
-  description: string;
-  pdfUrl: string;
-  lastUpdated: string;
-  fileName: string;
-}
-
-export interface Manufacturer {
-  id: string;
-  name: string;
-  color: string;
-}
-
-export interface SDSStats {
-  totalSheets: number;
-  manufacturers: number;
-  access: string;
-  compliance: string;
-}
-
-async function getSDSData(): Promise<{
-  sdsDocuments: SDSDocument[];
-  manufacturers: Manufacturer[];
-  categories: string[];
-  stats: SDSStats;
-}> {
-  const manufacturers: Manufacturer[] = [
-    { id: 'vertech', name: 'Vertech', color: 'from-green-400 to-green-600' },
-    { id: 'chemquest', name: 'ChemQuest', color: 'from-yellow-400 to-yellow-600' },
-    { id: 'simoniz', name: 'Simoniz', color: 'from-red-400 to-red-600' },
-  ];
-
-  const categories = [
-    'Pre-Treatment',
-    'Wash Chemicals',
-    'Finishing Products',
-    'Specialty Solutions',
-    'Equipment Cleaners',
-    'Other',
-  ];
-
-  // Helper functions
-  const getManufacturerFromFilename = (filename: string): string => {
-    const firstChar = filename.charAt(0).toUpperCase();
-    switch (firstChar) {
-      case 'V':
-        return 'vertech';
-      case 'C':
-        return 'chemquest';
-      case 'S':
-        return 'simoniz';
-      default:
-        return 'chemquest';
-    }
-  };
-
-  const cleanProductName = (filename: string): string => {
-    const cleaned = filename
-      .replace(/^[VCS]_SDS_US_en_/, '')
-      .replace(/^[VCS]_/, '')
-      .replace(/\.pdf$/i, '')
-      .replace(/_\d{4}-\d{2}-\d{2}$/, '')
-      .replace(/_\d{2}-\d{5}/, '')
-      .replace(/[-_]/g, ' ')
-      .replace(/\b\w/g, (l) => l.toUpperCase());
-
-    return cleaned;
-  };
-
-  const guessCategoryFromFilename = (filename: string): string => {
-    const lower = filename.toLowerCase();
-
-    if (lower.includes('presoak') || lower.includes('prep')) return 'Pre-Treatment';
-    if (lower.includes('wash') || lower.includes('detergent') || lower.includes('soap') || lower.includes('suds'))
-      return 'Wash Chemicals';
-    if (
-      lower.includes('wax') ||
-      lower.includes('shine') ||
-      lower.includes('polish') ||
-      lower.includes('finish') ||
-      lower.includes('seal') ||
-      lower.includes('protect')
-    )
-      return 'Finishing Products';
-    if (lower.includes('tire') || lower.includes('wheel') || lower.includes('foam') || lower.includes('triple'))
-      return 'Specialty Solutions';
-    if (lower.includes('clean') || lower.includes('degreaser') || lower.includes('strip')) return 'Equipment Cleaners';
-
-    return 'Other';
-  };
-
-  // Process PDF files into SDS documents
-  const sdsDocuments: SDSDocument[] = pdfFileList.map((filename: string, index: number) => {
-    const manufacturer = getManufacturerFromFilename(filename);
-    const cleanName = cleanProductName(filename);
-    const category = guessCategoryFromFilename(filename);
-
-    return {
-      id: `sds-${index + 1}`,
-      name: cleanName,
-      category,
-      manufacturer,
-      description: `Safety data sheet for ${cleanName}. Contains important safety and handling information.`,
-      // Use direct access to public folder with proper URL encoding
-      pdfUrl: `/PDFs/${encodeURIComponent(filename)}`,
-      lastUpdated: new Date().toISOString(),
-      fileName: filename,
-    };
-  });
-
-  const stats: SDSStats = {
-    totalSheets: sdsDocuments.length,
-    manufacturers: manufacturers.length - 1,
-    access: 'Online Access',
-    compliance: '100%',
-  };
-
-  console.log(`Generated ${sdsDocuments.length} SDS documents`);
-
-  return {
-    sdsDocuments,
-    manufacturers,
-    categories,
-    stats,
-  };
-}
-
-export default async function SafetyDataSheets() {
-  const data = await getSDSData();
-
+export default function SafetyDataSheets() {
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       <GenericHero
         eyebrow="Safety First"
         title="Safety Data Sheets"
         highlightedWord="Safety"
-        subtitle="Comprehensive Product Safety Information"
-        description="Access complete safety data sheets for all our chemical products. Download detailed information about proper handling, storage, and emergency procedures to ensure workplace safety and regulatory compliance."
-        buttons={[
-          {
-            text: 'Browse All Documents',
-            href: '#documents',
-            variant: 'primary'
-          },
-          {
-            text: 'Contact Safety Team',
-            href: '/contact',
-            variant: 'secondary'
-          }
-        ]}
+        subtitle="Vertech, ChemQuest and Simoniz chemicals"
+        description="Search by product name, then view or download the PDF. Cannot find a sheet? Call (612) 408-9010."
         backgroundVariant="dark"
         showPattern={true}
         leftImage="/imgs/IMG_5387.webp"
@@ -186,13 +42,8 @@ export default async function SafetyDataSheets() {
         compact={true}
       />
 
-      {/* Document browsing functionality */}
-      <section id="documents">
-        <SDSDocumentGrid 
-          documents={data.sdsDocuments} 
-          manufacturers={data.manufacturers} 
-          categories={data.categories} 
-        />
+      <section id="documents" className="bg-slate-50">
+        <SDSDocumentGrid fileNames={pdfFileList} />
       </section>
 
       {/* Safety Notice */}
@@ -220,7 +71,7 @@ export default async function SafetyDataSheets() {
                   </ul>
                   <p className="mt-4 text-sm text-gray-600">
                     For questions about any safety data sheet or chemical safety, contact our team at{' '}
-                    <a href="tel:612-408-9010" className="text-[#f0da11] hover:underline font-semibold">
+                    <a href="tel:612-408-9010" className="text-gray-900 underline font-semibold">
                       (612) 408-9010
                     </a>
                   </p>
@@ -252,7 +103,7 @@ export default async function SafetyDataSheets() {
           showContactCard: true
         }}
       />
-    </main>
+    </div>
   );
 }
 

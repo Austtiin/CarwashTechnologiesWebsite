@@ -64,7 +64,7 @@ export default function SupportingLandingPage({
     provider: {
       '@type': 'LocalBusiness',
       name: 'Carwash Technologies',
-      url: 'https://www.carwashtechnologies.com',
+      url: 'https://www.carwashtechnologiesmn.com',
       telephone: '+1-612-408-9010',
     },
     serviceType: serviceTypes,

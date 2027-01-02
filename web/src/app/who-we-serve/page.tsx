@@ -15,10 +15,11 @@ export const metadata: Metadata = {
     'carwash applications, wash system applications, retail carwash, municipal fleet wash, truck wash builder, express tunnel chain partner, custom wash systems Minnesota',
   alternates: { canonical: '/who-we-serve' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'Applications | Carwash Technologies',
     description: 'Application-specific wash solutions for retail, municipal, heavy-duty, dedicated wash businesses, and specialized projects.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/who-we-serve',
+    url: 'https://www.carwashtechnologiesmn.com/who-we-serve',
   },
 };
 
@@ -263,7 +264,7 @@ export default function WhoWeServePage() {
               <div className="w-8 h-px bg-[#f0da11]" />
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
-              Trusted Wash System <span className="text-[#d0b211]">Partners</span>
+              Trusted Wash System <span className="text-[#7a6a00]">Partners</span>
             </h2>
             <p className="text-base sm:text-lg text-gray-700">
               Explore the manufacturers behind the systems we specify across retail, fleet, municipal, and heavy-duty applications.

@@ -137,6 +137,8 @@ export default function ConsultationCTA() {
                 <div className="grid sm:grid-cols-2 gap-4">
                   <input
                     name="name"
+                    aria-label="Full name"
+                    autoComplete="name"
                     type="text"
                     required
                     minLength={2}
@@ -149,6 +151,8 @@ export default function ConsultationCTA() {
                   />
                   <input
                     name="phone"
+                    aria-label="Phone"
+                    autoComplete="tel"
                     type="tel"
                     maxLength={20}
                     value={form.phone}
@@ -160,6 +164,8 @@ export default function ConsultationCTA() {
                 </div>
                 <input
                   name="email"
+                  aria-label="Email address"
+                  autoComplete="email"
                   type="email"
                   required
                   maxLength={254}
@@ -171,6 +177,7 @@ export default function ConsultationCTA() {
                 />
                 <textarea
                   name="message"
+                  aria-label="Project details"
                   rows={3}
                   maxLength={1000}
                   value={form.message}
@@ -181,7 +188,7 @@ export default function ConsultationCTA() {
                 />
 
                 {status === 'error' && (
-                  <p className="text-sm text-red-600">{errorMsg}</p>
+                  <p role="alert" className="text-sm text-red-600">{errorMsg}</p>
                 )}
 
                 <button

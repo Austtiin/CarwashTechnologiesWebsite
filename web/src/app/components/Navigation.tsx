@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
+import { WASHLINK_URL } from '@/lib/links';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -39,7 +40,7 @@ const Navbar = () => {
       }
     };
     const handleResize = () => {
-      if (window.innerWidth >= 1024) {
+      if (window.innerWidth >= 1280) {
         setIsMenuOpen(false);
         setIsServicesOpen(false);
       }
@@ -50,6 +51,17 @@ const Navbar = () => {
       document.removeEventListener('mousedown', handleClickOutside);
       window.removeEventListener('resize', handleResize);
     };
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsMenuOpen(false);
+        setIsServicesOpen(false);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
   }, []);
 
   // Lock background scroll while mobile panel is open
@@ -81,10 +93,10 @@ const Navbar = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-md" ref={menuRef}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-14 sm:h-16 lg:h-17 items-center justify-between relative">
+        <div className="flex h-14 sm:h-16 lg:h-17 items-center justify-between gap-2">
 
           {/* Logo */}
-          <div className="absolute left-0 flex items-center space-x-2 sm:space-x-2.5">
+          <div className="flex shrink-0 items-center space-x-2 sm:space-x-2.5">
             <Image
               src="/logos/logoCWT.webp"
               alt="Carwash Technologies Logo"
@@ -100,34 +112,35 @@ const Navbar = () => {
           </div>
 
           {/*
-            Desktop nav - starts at lg (1024px) so all 6 links fit comfortably.
-            At md (768px) the logo + 6 links + CTA was too crowded (~336px available
-            for ~490px of links), causing items to squish into the buttons.
+            Desktop nav starts at xl (1280px): below that the links, SDS, WashLink and
+            call buttons cannot share one row.
           */}
-          <nav className="hidden lg:flex items-center space-x-4 lg:space-x-5 xl:space-x-6 ml-auto mr-40 xl:mr-48">
+          <nav aria-label="Main" className="hidden xl:flex items-center space-x-5">
             <Link href="/" className={`text-sm font-medium transition-colors pb-0.5 ${
-              isActive('/') ? 'text-[#d0b211] border-b-2 border-[#f0da11]' : 'text-gray-700 hover:text-[#d0b211]'
+              isActive('/') ? 'text-[#7a6a00] border-b-2 border-[#f0da11]' : 'text-gray-700 hover:text-[#7a6a00]'
             }`}>Home</Link>
 
             <Link href="/about" className={`text-sm font-medium transition-colors pb-0.5 ${
-              isActive('/about') ? 'text-[#d0b211] border-b-2 border-[#f0da11]' : 'text-gray-700 hover:text-[#d0b211]'
+              isActive('/about') ? 'text-[#7a6a00] border-b-2 border-[#f0da11]' : 'text-gray-700 hover:text-[#7a6a00]'
             }`}>About</Link>
 
             <Link href="/who-we-serve" className={`text-sm font-medium whitespace-nowrap transition-colors pb-0.5 ${
-              isActive('/who-we-serve') ? 'text-[#d0b211] border-b-2 border-[#f0da11]' : 'text-gray-700 hover:text-[#d0b211]'
+              isActive('/who-we-serve') ? 'text-[#7a6a00] border-b-2 border-[#f0da11]' : 'text-gray-700 hover:text-[#7a6a00]'
             }`}>Applications</Link>
 
             {/* Services dropdown */}
             <div className="relative group">
               <button
-                className={`text-sm font-medium whitespace-nowrap transition-colors flex items-center focus:outline-none pb-0.5 cursor-pointer ${
+                className={`text-sm font-medium whitespace-nowrap transition-colors flex items-center pb-0.5 cursor-pointer ${
                   serviceLinks.some(l => isActive(l.href))
-                    ? 'text-[#d0b211] border-b-2 border-[#f0da11]'
-                    : 'text-gray-700 hover:text-[#d0b211]'
+                    ? 'text-[#7a6a00] border-b-2 border-[#f0da11]'
+                    : 'text-gray-700 hover:text-[#7a6a00]'
                 }`}
                 onMouseEnter={() => setIsServicesOpen(true)}
                 onMouseLeave={() => setIsServicesOpen(false)}
-                onClick={() => setIsServicesOpen(v => !v)}
+                // A mouse click keeps the hover-opened menu open; keyboard activation toggles it.
+                onClick={(e) => setIsServicesOpen(v => (e.detail === 0 ? !v : true))}
+                aria-expanded={isServicesOpen}
               >
                 What We Do
                 <svg className={`w-4 h-4 ml-1 transition-transform duration-200 ${isServicesOpen ? 'rotate-180' : ''}`}
@@ -150,7 +163,7 @@ const Navbar = () => {
                       className="block p-3 rounded-lg hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-colors group"
                       onClick={() => setIsServicesOpen(false)}
                     >
-                      <div className="font-medium text-gray-900 group-hover:text-[#d0b211] transition-colors">{link.name}</div>
+                      <div className="font-medium text-gray-900 group-hover:text-[#7a6a00] transition-colors">{link.name}</div>
                       <div className="text-sm text-gray-600 mt-0.5 group-hover:text-gray-700">{link.description}</div>
                     </Link>
                   ))}
@@ -159,16 +172,31 @@ const Navbar = () => {
             </div>
 
             <Link href="/careers" className={`text-sm font-medium transition-colors pb-0.5 ${
-              isActive('/careers') ? 'text-[#d0b211] border-b-2 border-[#f0da11]' : 'text-gray-700 hover:text-[#d0b211]'
+              isActive('/careers') ? 'text-[#7a6a00] border-b-2 border-[#f0da11]' : 'text-gray-700 hover:text-[#7a6a00]'
             }`}>Careers</Link>
 
             <Link href="/contact" className={`text-sm font-medium transition-colors pb-0.5 ${
-              isActive('/contact') ? 'text-[#d0b211] border-b-2 border-[#f0da11]' : 'text-gray-700 hover:text-[#d0b211]'
+              isActive('/contact') ? 'text-[#7a6a00] border-b-2 border-[#f0da11]' : 'text-gray-700 hover:text-[#7a6a00]'
             }`}>Contact</Link>
           </nav>
 
           {/* CTA button + hamburger (hamburger visible below lg) */}
-          <div className="absolute right-0 flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
+            <Link
+              href="/sds"
+              onClick={closeAllMenus}
+              className="rounded-md border-2 border-gray-900 px-2.5 py-1.5 text-sm font-semibold text-gray-900 hover:bg-gray-900 hover:text-white whitespace-nowrap"
+              aria-label="SDS, Safety Data Sheets"
+              title="Safety Data Sheets"
+            >
+              SDS
+            </Link>
+            <a
+              href={WASHLINK_URL}
+              className="hidden md:inline-block rounded-md bg-slate-900 px-3 py-2 text-sm font-semibold text-white hover:bg-slate-700 whitespace-nowrap"
+            >
+              WashLink Login
+            </a>
             <a
               href="tel:612-408-9010"
               className="bg-[#f0da11] text-black px-3 py-2 sm:px-4 rounded-md font-semibold hover:bg-[#d0b211] transition-colors shadow-md hover:shadow-lg whitespace-nowrap text-sm"
@@ -178,7 +206,7 @@ const Navbar = () => {
             </a>
 
             <button
-              className="lg:hidden p-2 rounded-md hover:bg-gray-100 transition-colors cursor-pointer"
+              className="xl:hidden p-2 rounded-md hover:bg-gray-100 transition-colors cursor-pointer"
               onClick={() => { setIsMenuOpen(v => !v); setIsServicesOpen(false); }}
               aria-label="Toggle mobile menu"
               aria-expanded={isMenuOpen}
@@ -199,7 +227,7 @@ const Navbar = () => {
         so links are never hidden behind the fixed nav bar.
       */}
       {isMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-40">
+        <div className="xl:hidden fixed inset-0 z-40">
           {/* Dimmed overlay - also starts below header so the bar stays visible */}
           <div
             className="absolute top-14 sm:top-16 inset-x-0 bottom-0 bg-black/50"
@@ -208,24 +236,34 @@ const Navbar = () => {
 
           {/* Slide panel */}
           <div className="absolute top-14 sm:top-16 right-0 bottom-0 w-72 sm:w-80 bg-white shadow-2xl overflow-y-auto">
-            <nav className="flex flex-col py-2">
+            <nav aria-label="Mobile" className="flex flex-col py-2">
+              <div className="grid grid-cols-2 gap-3 border-b border-gray-100 px-6 py-4">
+                <Link href="/sds" onClick={closeAllMenus}
+                  className="flex min-h-11 items-center justify-center rounded-md border-2 border-gray-900 px-2 text-center text-sm font-semibold text-gray-900">
+                  Safety Data Sheets
+                </Link>
+                <a href={WASHLINK_URL}
+                  className="flex min-h-11 items-center justify-center rounded-md bg-slate-900 px-2 text-center text-sm font-semibold text-white">
+                  WashLink Login
+                </a>
+              </div>
               <Link href="/" onClick={closeAllMenus}
                 className={`px-6 py-4 text-base font-medium border-b border-gray-100 transition-colors ${
-                  isActive('/') ? 'text-[#d0b211] bg-yellow-50' : 'text-gray-800 hover:text-[#d0b211] hover:bg-gray-50'
+                  isActive('/') ? 'text-[#7a6a00] bg-yellow-50' : 'text-gray-800 hover:text-[#7a6a00] hover:bg-gray-50'
                 }`}>
                 Home
               </Link>
 
               <Link href="/about" onClick={closeAllMenus}
                 className={`px-6 py-4 text-base font-medium border-b border-gray-100 transition-colors ${
-                  isActive('/about') ? 'text-[#d0b211] bg-yellow-50' : 'text-gray-800 hover:text-[#d0b211] hover:bg-gray-50'
+                  isActive('/about') ? 'text-[#7a6a00] bg-yellow-50' : 'text-gray-800 hover:text-[#7a6a00] hover:bg-gray-50'
                 }`}>
                 About
               </Link>
 
               <Link href="/who-we-serve" onClick={closeAllMenus}
                 className={`px-6 py-4 text-base font-medium border-b border-gray-100 transition-colors ${
-                  isActive('/who-we-serve') ? 'text-[#d0b211] bg-yellow-50' : 'text-gray-800 hover:text-[#d0b211] hover:bg-gray-50'
+                  isActive('/who-we-serve') ? 'text-[#7a6a00] bg-yellow-50' : 'text-gray-800 hover:text-[#7a6a00] hover:bg-gray-50'
                 }`}>
                 Applications
               </Link>
@@ -236,8 +274,8 @@ const Navbar = () => {
                   onClick={() => setIsServicesOpen(v => !v)}
                   className={`w-full px-6 py-4 text-base font-medium text-left flex items-center justify-between transition-colors cursor-pointer ${
                     serviceLinks.some(l => isActive(l.href))
-                      ? 'text-[#d0b211] bg-yellow-50'
-                      : 'text-gray-800 hover:text-[#d0b211] hover:bg-gray-50'
+                      ? 'text-[#7a6a00] bg-yellow-50'
+                      : 'text-gray-800 hover:text-[#7a6a00] hover:bg-gray-50'
                   }`}
                 >
                   What We Do
@@ -253,8 +291,8 @@ const Navbar = () => {
                       <Link key={link.name} href={link.href} onClick={closeAllMenus}
                         className={`block px-8 py-3 text-sm font-medium border-b border-gray-100 last:border-b-0 transition-colors ${
                           isActive(link.href)
-                            ? 'text-[#d0b211]'
-                            : 'text-gray-600 hover:text-[#d0b211] hover:bg-white'
+                            ? 'text-[#7a6a00]'
+                            : 'text-gray-600 hover:text-[#7a6a00] hover:bg-white'
                         }`}>
                         {link.name}
                       </Link>
@@ -265,14 +303,14 @@ const Navbar = () => {
 
               <Link href="/careers" onClick={closeAllMenus}
                 className={`px-6 py-4 text-base font-medium border-b border-gray-100 transition-colors ${
-                  isActive('/careers') ? 'text-[#d0b211] bg-yellow-50' : 'text-gray-800 hover:text-[#d0b211] hover:bg-gray-50'
+                  isActive('/careers') ? 'text-[#7a6a00] bg-yellow-50' : 'text-gray-800 hover:text-[#7a6a00] hover:bg-gray-50'
                 }`}>
                 Careers
               </Link>
 
               <Link href="/contact" onClick={closeAllMenus}
                 className={`px-6 py-4 text-base font-medium border-b border-gray-100 transition-colors ${
-                  isActive('/contact') ? 'text-[#d0b211] bg-yellow-50' : 'text-gray-800 hover:text-[#d0b211] hover:bg-gray-50'
+                  isActive('/contact') ? 'text-[#7a6a00] bg-yellow-50' : 'text-gray-800 hover:text-[#7a6a00] hover:bg-gray-50'
                 }`}>
                 Contact
               </Link>

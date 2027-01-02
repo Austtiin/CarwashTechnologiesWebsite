@@ -5,7 +5,7 @@ import PartnerProductLayout from '../../components/ui/PartnerProductLayout';
 const VENDOR_URL = 'https://www.eurovac.com/industries/carwash/';
 
 export const metadata: Metadata = {
-  title: 'Eurovac Car Wash Vacuum Systems | Central Vacuums, Arches & Canopies | Carwash Technologies MN',
+  title: 'Eurovac Car Wash Vacuum Systems | Central Vacuums, Arches & Canopies',
   description:
     'Eurovac central vacuum systems for car washes - vacuum arches, canopies, stanchions, and industrial vacuum producers. Designed, installed, and serviced by Carwash Technologies across MN, ND, SD, and WI.',
   keywords:
@@ -16,8 +16,8 @@ export const metadata: Metadata = {
     description:
       'Central vacuum arches, canopies, and producers for express car washes - designed, installed, and serviced across MN, ND, SD, and WI.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/equipment-sales/eurovac-vacuum-systems',
-    images: [{ url: 'https://www.carwashtechnologies.com/imgs/partners/eurovac-vacuum-canopy-aerial.webp' }],
+    url: 'https://www.carwashtechnologiesmn.com/equipment-sales/eurovac-vacuum-systems',
+    images: [{ url: 'https://www.carwashtechnologiesmn.com/imgs/partners/eurovac-vacuum-canopy-aerial.webp' }],
   },
 };
 
@@ -28,13 +28,13 @@ const productSchema = {
   description:
     'Central vacuum systems for car washes from Eurovac, including vacuum arches, canopies, stanchions, and industrial vacuum producers. Available from Carwash Technologies.',
   brand: { '@type': 'Brand', name: 'Eurovac' },
-  image: 'https://www.carwashtechnologies.com/imgs/partners/eurovac-vacuum-canopy-aerial.webp',
+  image: 'https://www.carwashtechnologiesmn.com/imgs/partners/eurovac-vacuum-canopy-aerial.webp',
   offers: {
     '@type': 'Offer',
     seller: {
       '@type': 'LocalBusiness',
       name: 'Carwash Technologies',
-      url: 'https://www.carwashtechnologies.com',
+      url: 'https://www.carwashtechnologiesmn.com',
       telephone: '+1-612-408-9010',
     },
     availability: 'https://schema.org/InStock',

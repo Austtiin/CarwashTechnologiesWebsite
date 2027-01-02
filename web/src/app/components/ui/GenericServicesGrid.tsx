@@ -61,7 +61,7 @@ export default function GenericServicesGrid({
             {highlightedWord ? (
               <>
                 {title.split(highlightedWord)[0]}
-                <span className="text-[#f0da11]">{highlightedWord}</span>
+                <span className="text-[#7a6a00]">{highlightedWord}</span>
                 {title.split(highlightedWord)[1]}
               </>
             ) : (
@@ -109,7 +109,7 @@ export default function GenericServicesGrid({
                   </div>
 
                   {/* Content */}
-                  <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-[#d0b211] transition-colors">
+                  <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-[#7a6a00] transition-colors">
                     {item.title}
                   </h3>
                   <p className="text-gray-600 text-sm leading-relaxed mb-3">
@@ -117,7 +117,7 @@ export default function GenericServicesGrid({
                   </p>
 
                   {item.link && (
-                    <div className="flex items-center text-sm font-semibold text-gray-900 group-hover:text-[#d0b211]">
+                    <div className="flex items-center text-sm font-semibold text-gray-900 group-hover:text-[#7a6a00]">
                       <span>Learn more</span>
                       <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

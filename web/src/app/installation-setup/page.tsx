@@ -7,15 +7,16 @@ import StatsBand from '../components/ui/StatsBand';
 import PageFAQ from '../components/ui/PageFAQ';
 
 export const metadata: Metadata = {
-  title: 'Car Wash Equipment Installers & Contractors Minnesota | Carwash Technologies',
+  title: 'Car Wash Equipment Installers & Contractors Minnesota',
   description: 'Carwash Technologies - car wash equipment installers and contractors serving MN, ND, SD, WI. Car dealership car wash installation, gas station carwash construction, heavy duty truck wash installation, express tunnel builder, touchless systems, and complete turnkey design-build. 50+ years combined experience.',
   keywords: 'car wash equipment installers Minnesota, car wash installation companies MN, car wash equipment installers near me, carwash contractor MN, car dealership car wash installation, car dealership carwash installer Minnesota, automated car wash machine installation Minnesota, car wash automation equipment supplier minnesota, gas station carwash builder Minnesota, gas station carwash contractor, self service carwash builder Minnesota, heavy duty carwash builder, heavy duty wash contractor Minnesota, truck wash builder MN, express carwash builder Minnesota, express tunnel contractor, touchless carwash installation MN, convenience store carwash builder MN, commercial carwash builder Minnesota, industrial carwash contractor MN, municipal carwash builder, fleet wash builder Minnesota, tunnel carwash builder Minnesota, automatic carwash builder Minnesota, carwash construction Minnesota, turnkey carwash builder Minnesota, design build carwash contractor, carwash equipment installation Minnesota, semi truck wash builder MN, carwash modernization contractor, carwash retrofit builder Minnesota',
   alternates: { canonical: '/installation-setup' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'Carwash Builder & Contractor | Gas Station, Self-Service, Heavy Duty',
     description: 'Premier carwash builder: gas station construction, self-service installation, heavy duty truck wash, express tunnels, touchless systems, and turnkey design-build.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/installation-setup',
+    url: 'https://www.carwashtechnologiesmn.com/installation-setup',
   },
   twitter: {
     card: 'summary_large_image',

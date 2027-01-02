@@ -7,25 +7,28 @@
    Paths are relative to this file (web/src/app/globals.css → ../  =  web/src/). */
 @source "../**/*.{tsx,ts,jsx,js,mdx}";
 
-/* Smooth scrolling and overall flow improvements */
-html {
-  scroll-behavior: smooth;
-}
+/* Element defaults. They live in the base layer so utility classes can override them. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.3s ease;
-}
+  a, button {
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease,
+      box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+  }
 
-/* Improved transitions for interactive elements */
-a, button {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
+  h1 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
 
-/* Section transitions */
-section {
-  transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+  p {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 0.75rem;
+  }
 }
 
 /* Gallery thumbnail stagger fade-in */
@@ -35,33 +38,6 @@ section {
 }
 .gallery-thumb {
   animation: cwFadeUp 0.4s ease-out both;
-}
-
-/* Base typography */
-h1 {
-  font-size: 2.25rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  transition: color 0.3s ease;
-}
-
-@media (min-width: 640px) {
-  h1 {
-    font-size: 3rem;
-    line-height: 1.1;
-  }
-}
-
-@media (min-width: 1024px) {
-  h1 {
-    font-size: 3.75rem;
-  }
-}
-
-p {
-  font-size: 1rem;
-  line-height: 1.7;
-  margin-bottom: 0.75rem;
 }
 
 /* Our custom button class */
@@ -389,4 +365,39 @@ html, body {
 /* Add to your globals.css or component styles */
 .bg-gradient-radial {
   background: radial-gradient(circle, var(--tw-gradient-stops));
+}
+
+/* Keyboard focus: one visible ring that reads on both white and slate. */
+:focus-visible {
+  outline: 3px solid #8a7b00;
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 0.5rem;
+  top: 0.5rem;
+  z-index: 100;
+  background: #f0da11;
+  color: #0f172a;
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

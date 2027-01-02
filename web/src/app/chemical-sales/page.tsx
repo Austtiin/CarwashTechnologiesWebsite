@@ -14,10 +14,11 @@ export const metadata: Metadata = {
   keywords: 'carwash chemicals Minnesota, car wash chemical supplier MN, carwash chemistry Minnesota, gas station carwash chemicals, convenience store wash chemicals, self service carwash chemicals Minnesota, self serve bay chemicals MN, express carwash chemicals Minnesota, tunnel wash chemistry MN, touchless carwash chemicals Minnesota, automatic carwash chemicals, in bay automatic chemicals, heavy duty carwash chemicals Minnesota, truck wash chemicals MN, fleet wash detergents Minnesota, semi truck wash chemistry, bus wash chemicals, RV wash solutions, commercial carwash chemicals MN, industrial wash chemistry, car dealership carwash chemicals, municipal fleet wash chemicals, car wash detergents Minnesota, pre treatment chemicals MN, wash solutions Minnesota, rinse aids, drying agents, tire shine, wheel cleaners, protectants, sealants, ceramic coating, carwash soap Minnesota, carwash shampoo MN, polish chemicals, wax solutions, carwash chemical programs Minnesota, chemical delivery service MN, bulk carwash chemicals, concentrated wash chemicals, environmentally friendly carwash chemicals, biodegradable wash solutions, Vertech Labs dealer Minnesota, Vertech Labs chemicals MN, ChemQuest dealer Minnesota, ChemQuest chemicals MN, Simoniz dealer Minnesota, Simoniz authorized dealer MN, Simoniz chemicals Minnesota',
   alternates: { canonical: '/chemical-sales' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'Car Wash Chemical Supplier | Gas Station, Self-Service, Tunnel, Heavy Duty',
     description: 'Professional car wash chemical supplier: gas station chemicals, self-service bay chemistry, express tunnel solutions, touchless detergents, and truck wash chemistry.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/chemical-sales',
+    url: 'https://www.carwashtechnologiesmn.com/chemical-sales',
   },
   twitter: {
     card: 'summary_large_image',
@@ -200,7 +201,7 @@ export default async function ChemicalSales() {
               <div className="w-8 h-px bg-[#f0da11]" />
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
-              Simple Ordering. <span className="text-[#d0b211]">Flexible Programs.</span>
+              Simple Ordering. <span className="text-[#7a6a00]">Flexible Programs.</span>
             </h2>
             <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
               No contracts, no hassle - just reliable chemistry delivered when you need it.
@@ -231,7 +232,7 @@ export default async function ChemicalSales() {
               <div className="w-8 h-px bg-[#f0da11]" />
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
-              Chemical <span className="text-[#d0b211]">Programs</span>
+              Chemical <span className="text-[#7a6a00]">Programs</span>
             </h2>
             <p className="text-base text-gray-600 max-w-xl mx-auto">
               Pick the ordering structure that fits your operation - all programs include full product-line access.

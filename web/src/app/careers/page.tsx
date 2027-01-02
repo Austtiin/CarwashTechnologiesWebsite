@@ -5,18 +5,19 @@ import CareersForm from '../components/careers/CareersForm';
 import StatsBand from '../components/ui/StatsBand';
 
 export const metadata: Metadata = {
-  title: 'Careers | Carwash Technologies Jobs in Minnesota',
+  title: { absolute: 'Careers | Carwash Technologies Jobs in Minnesota' },
   description:
     'Join the Carwash Technologies team. We are hiring service technicians, installation crew, chemical delivery, and equipment sales roles across Minnesota, North Dakota, South Dakota, and Wisconsin. Apply online with your resume.',
   keywords:
     'carwash technician jobs Minnesota, car wash installer jobs MN, carwash service tech careers, equipment installer jobs Minnesota, chemical delivery driver jobs, carwash company careers Midwest',
   alternates: { canonical: '/careers' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'Careers | Carwash Technologies',
     description:
       'Hiring service technicians, installation crew, and more across MN, ND, SD, and WI. Apply online with your resume.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/careers',
+    url: 'https://www.carwashtechnologiesmn.com/careers',
   },
 };
 
@@ -98,7 +99,7 @@ export default function CareersPage() {
                 key={b.title}
                 className="group relative bg-white border border-gray-200 border-l-4 border-l-[#f0da11] p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
-                <span className="text-3xl font-bold text-gray-200 group-hover:text-[#f0da11]/40 transition-colors">{b.num}</span>
+                <span className="text-3xl font-bold text-gray-500 transition-colors">{b.num}</span>
                 <h3 className="mt-2 text-lg font-bold text-gray-900 mb-2">{b.title}</h3>
                 <p className="text-sm text-gray-700 leading-relaxed">{b.description}</p>
               </article>

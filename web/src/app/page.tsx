@@ -18,10 +18,10 @@ export const metadata: Metadata = {
     title: 'Midwest Carwash Builder | Gas Station, Self-Service, Heavy Duty Contractor',
     description: 'Leading Midwest carwash builder specializing in gas station carwashes, self-service parts, heavy duty truck wash, express tunnels, and automatic repair across MN, ND, SD, WI.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/',
+    url: 'https://www.carwashtechnologiesmn.com/',
     images: [
       {
-        url: 'https://www.carwashtechnologies.com/imgs/HomeHero.webp',
+        url: '/share-card.jpg',
         width: 1200,
         height: 630,
         alt: 'Carwash Technologies professional wash systems',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Midwest Carwash Builder | Gas Station, Self-Service, Heavy Duty',
     description: 'Gas station carwash builder, self-service parts supplier, heavy duty truck wash contractor, and express tunnel builder serving MN, ND, SD, WI.',
-    images: ['https://www.carwashtechnologies.com/imgs/HomeHero.webp'],
+    images: ['/share-card.jpg'],
   },
 };
 
@@ -218,10 +218,10 @@ export default function Home() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-8">
               <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-[#d0b211] mb-1">Authorized Dealer</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-[#7a6a00] mb-1">Authorized Dealer</p>
                 <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">Featured Equipment</h2>
               </div>
-              <Link href="/equipment-sales" className="text-sm font-semibold text-gray-600 hover:text-[#d0b211] transition-colors whitespace-nowrap">
+              <Link href="/equipment-sales" className="text-sm font-semibold text-gray-600 hover:text-[#7a6a00] transition-colors whitespace-nowrap">
                 Browse all equipment &rarr;
               </Link>
             </div>
@@ -276,7 +276,7 @@ export default function Home() {
                     <span className="absolute top-3 left-3 bg-[#f0da11] text-slate-900 text-xs font-bold uppercase tracking-wide px-2 py-1">{eq.tag}</span>
                   </Link>
                   <div className="p-5 flex flex-col flex-1">
-                    <p className="text-xs text-gray-400 font-semibold uppercase tracking-wider mb-1">{eq.brand}</p>
+                    <p className="text-xs text-gray-500 font-semibold uppercase tracking-wider mb-1">{eq.brand}</p>
                     <h3 className="text-lg font-bold text-gray-900 mb-2">{eq.name}</h3>
                     <p className="text-sm text-gray-600 leading-relaxed flex-1 mb-4">{eq.desc}</p>
                     <div className="flex gap-3">

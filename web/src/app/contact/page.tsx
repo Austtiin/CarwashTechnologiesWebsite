@@ -11,10 +11,11 @@ export const metadata: Metadata = {
   keywords: 'contact carwash builder Minnesota, carwash contractor quote MN, gas station carwash quote Minnesota, convenience store carwash contact, self service carwash parts quote MN, heavy duty carwash quote Minnesota, truck wash builder contact, express carwash contractor quote, car dealership carwash contact MN, touchless carwash quote Minnesota, carwash construction quote MN, car wash equipment quote Minnesota, carwash parts quote MN, carwash chemicals quote Minnesota, carwash installation quote, carwash service request MN, carwash repair contact Minnesota, emergency carwash service, carwash consulting contact, carwash builder contact Minnesota',
   alternates: { canonical: '/contact' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'Contact Carwash Builder & Contractor Minnesota',
     description: 'Contact us for gas station carwash quotes, self-service parts, heavy duty truck wash systems, express tunnel installation, and all carwash services.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/contact',
+    url: 'https://www.carwashtechnologiesmn.com/contact',
   },
   twitter: {
     card: 'summary_large_image',
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
 // Server Component - handles initial page structure
 export default function ContactPage() {
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       <GenericHero
         eyebrow="Let's Connect"
         title="Contact Us"
@@ -77,7 +78,7 @@ export default function ContactPage() {
           showContactCard: true
         }}
       />
-    </main>
+    </div>
   );
 }
 

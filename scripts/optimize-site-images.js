@@ -52,13 +52,51 @@ async function optimizeHeroes() {
   }
 }
 
+// Every other image: one WebP per width the next/image loader can ask for.
+const sizedWidths = [96, 256, 384, 640, 960, 1280, 1920];
+
+async function resizeAll() {
+  const files = [];
+  async function collect(dir) {
+    for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
+      const file = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (file !== path.join(publicDir, 'imgs', 'optimized')) await collect(file);
+      } else if (/\.(webp|jpe?g|png)$/i.test(entry.name)) {
+        files.push(file);
+      }
+    }
+  }
+  await collect(path.join(publicDir, 'imgs'));
+  await collect(path.join(publicDir, 'logos'));
+
+  let written = 0;
+  for (const source of files) {
+    const { mtimeMs } = await fs.stat(source);
+    const quality = source.startsWith(path.join(publicDir, 'logos')) ? 90 : 72;
+    await Promise.all(sizedWidths.map(async width => {
+      const output = path.join(publicDir, 'sized', `${path.relative(publicDir, source)}-${width}.webp`);
+      const existing = await fs.stat(output).catch(() => null);
+      if (existing && existing.mtimeMs >= mtimeMs) return;
+      await fs.mkdir(path.dirname(output), { recursive: true });
+      await sharp(source).rotate()
+        .resize({ width, withoutEnlargement: true })
+        .webp({ quality })
+        .toFile(output);
+      written++;
+    }));
+  }
+  console.log(`Resized images: ${files.length} sources, ${written} files written`);
+}
+
 async function createIcons() {
-  const logo = path.join(publicDir, 'logos', 'logoCWT.webp');
-  const icon = size => sharp(logo).resize(size, size, {
-    fit: 'contain', background: '#ffffff',
-  }).flatten({ background: '#ffffff' }).ensureAlpha().png().toBuffer();
+  const logo = path.join(publicDir, 'logos', 'icon-mark.png');
+  // The mark is square; the wide logo would shrink to an unreadable strip in a tab.
+  const icon = size => sharp(logo).resize(size, size).ensureAlpha().png().toBuffer();
   await fs.writeFile(path.join(publicDir, 'icon-96.png'), await icon(96));
-  await fs.writeFile(path.join(publicDir, 'apple-touch-icon.png'), await icon(180));
+  // iOS fills transparency with black, so match the mark's dark border instead.
+  await fs.writeFile(path.join(publicDir, 'apple-touch-icon.png'),
+    await sharp(await icon(180)).flatten({ background: '#0f172a' }).png().toBuffer());
 
   // ICO directory entries point to embedded PNG images, not renamed WebP bytes.
   const sizes = [32, 48, 96];
@@ -80,7 +118,7 @@ async function createIcons() {
   await fs.writeFile(path.join(web, 'src', 'app', 'favicon.ico'), Buffer.concat([header, ...pngs]));
 }
 
-Promise.all([optimizeHeroes(), createIcons()]).catch(error => {
+Promise.all([optimizeHeroes(), resizeAll(), createIcons()]).catch(error => {
   console.error(error);
   process.exitCode = 1;
 });

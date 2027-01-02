@@ -1,5 +1,6 @@
 ﻿import React from 'react';
 import fs from 'fs';
+import Image from 'next/image';
 import path from 'path';
 import { Metadata } from 'next';
 import GenericHero from '../../components/ui/GenericHero';
@@ -21,10 +22,10 @@ export const metadata: Metadata = {
     description:
       "A completed flagship express tunnel in Brooklyn Park, MN. Explore the construction photo archive from Carwash Technologies.",
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/projects/worlds-longest-carwash',
+    url: 'https://www.carwashtechnologiesmn.com/projects/worlds-longest-carwash',
     images: [
       {
-        url: 'https://www.carwashtechnologies.com/imgs/projects/WLC/July-2026/20260720_095018.webp',
+        url: 'https://www.carwashtechnologiesmn.com/imgs/projects/WLC/July-2026/20260720_095018.webp',
         width: 1600,
         height: 1200,
         alt: "Sota Shine One-Six-Nine - construction archive photo",
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "Sota Shine One-Six-Nine | Completed Flagship Project",
     description: "Our completed flagship tunnel project in Brooklyn Park, MN. Finished-site photos coming soon.",
-    images: ['https://www.carwashtechnologies.com/imgs/projects/WLC/July-2026/20260720_095018.webp'],
+    images: ['https://www.carwashtechnologiesmn.com/imgs/projects/WLC/July-2026/20260720_095018.webp'],
   },
 };
 
@@ -181,12 +182,12 @@ export default function WorldsLongestCarwashPage() {
               name: "Sota Shine One-Six-Nine",
               description:
                 "A completed flagship express tunnel carwash project by Carwash Technologies in Brooklyn Park, Minnesota.",
-              url: 'https://www.carwashtechnologies.com/projects/worlds-longest-carwash',
-              image: 'https://www.carwashtechnologies.com/imgs/projects/WLC/July-2026/20260720_095018.webp',
+              url: 'https://www.carwashtechnologiesmn.com/projects/worlds-longest-carwash',
+              image: 'https://www.carwashtechnologiesmn.com/imgs/projects/WLC/July-2026/20260720_095018.webp',
               creator: {
                 '@type': 'LocalBusiness',
                 name: 'Carwash Technologies',
-                url: 'https://www.carwashtechnologies.com',
+                url: 'https://www.carwashtechnologiesmn.com',
                 telephone: '+1-612-408-9010',
               },
             },
@@ -195,16 +196,16 @@ export default function WorldsLongestCarwashPage() {
               '@type': 'ImageGallery',
               name: 'Sota Shine One-Six-Nine - Construction Archive',
               description: 'Historical construction photos from the completed flagship tunnel carwash project by Carwash Technologies.',
-              url: 'https://www.carwashtechnologies.com/projects/worlds-longest-carwash',
+              url: 'https://www.carwashtechnologiesmn.com/projects/worlds-longest-carwash',
               image: allImages.slice(0, 8).map(img => ({
                 '@type': 'ImageObject',
-                contentUrl: `https://www.carwashtechnologies.com${img.src}`,
+                contentUrl: `https://www.carwashtechnologiesmn.com${img.src}`,
                 name: img.alt,
               })),
               author: {
                 '@type': 'LocalBusiness',
                 name: 'Carwash Technologies',
-                url: 'https://www.carwashtechnologies.com',
+                url: 'https://www.carwashtechnologiesmn.com',
               },
             },
           ]),
@@ -303,7 +304,7 @@ export default function WorldsLongestCarwashPage() {
               </a>
             </div>
             <div className="bg-slate-50 border border-gray-200 p-5 sm:p-6">
-              <p className="text-xs font-semibold text-[#d0b211] uppercase tracking-[0.22em] mb-3">What To Expect</p>
+              <p className="text-xs font-semibold text-[#7a6a00] uppercase tracking-[0.22em] mb-3">What To Expect</p>
               <ul className="space-y-3 text-sm text-gray-700">
                 <li className="flex items-start gap-3">
                   <span className="mt-1 h-2 w-2 shrink-0 bg-[#f0da11]" />
@@ -357,8 +358,7 @@ export default function WorldsLongestCarwashPage() {
               <li key={m.title} className="relative flex flex-col bg-slate-900 border border-slate-800 overflow-hidden">
                 <div className="relative h-44 overflow-hidden">
                   {m.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={m.image} alt={m.alt} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+                    <Image src={m.image} alt={m.alt ?? ''} className="object-cover" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" />
                   ) : (
                     <div
                       className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 bg-slate-800"
@@ -377,7 +377,7 @@ export default function WorldsLongestCarwashPage() {
                   <span
                     className={`absolute top-3 left-3 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 ${
                       m.status === 'Complete'
-                        ? 'bg-emerald-500 text-white'
+                        ? 'bg-emerald-700 text-white'
                         : m.status === 'In Progress'
                           ? 'bg-[#f0da11] text-slate-900'
                           : 'bg-slate-700 text-slate-200'
@@ -500,13 +500,10 @@ export default function WorldsLongestCarwashPage() {
             <div className="relative">
               <div className="absolute -inset-2 bg-[#f0da11] opacity-10 rounded-sm" aria-hidden="true" />
               <div className="relative border-2 border-[#f0da11]/30 overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src="/imgs/projects/WLC/Aug-2026/20260810_090718.webp"
                   alt="Sota Shine One-Six-Nine indoor vacuum hall during construction in August 2026"
-                  className="w-full h-auto object-cover"
-                  loading="lazy"
-                />
+                  className="w-full h-auto object-cover" width={1600} height={1200} sizes="(max-width: 1024px) 100vw, 600px" />
                 <div className="absolute bottom-0 inset-x-0 bg-linear-to-t from-slate-900/90 to-transparent px-5 py-4">
                   <p className="text-white text-sm font-semibold">Indoor Vacuum Hall - August 2026</p>
                   <p className="text-slate-300 text-xs mt-0.5">Sota Shine One-Six-Nine - Construction Archive</p>
@@ -537,13 +534,10 @@ export default function WorldsLongestCarwashPage() {
             {buildHighlights.map(item => (
               <figure key={item.title} className="group border border-gray-200 bg-white overflow-hidden hover:border-[#f0da11] hover:shadow-lg transition-all duration-300">
                 <div className="relative aspect-4/3 overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={item.image}
                     alt={item.alt}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
+                    className="object-cover transition-transform duration-500 group-hover:scale-105" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" />
                 </div>
                 <figcaption className="p-5">
                   <h3 className="font-bold text-gray-900 mb-1">{item.title}</h3>
@@ -589,7 +583,7 @@ export default function WorldsLongestCarwashPage() {
 
           <div className="mt-14 flex flex-col sm:flex-row items-center justify-between gap-4 border-2 border-dashed border-gray-300 bg-white p-6 sm:p-8">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#d0b211] mb-1">Next Update</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6a00] mb-1">Next Update</p>
               <h3 className="text-lg sm:text-xl font-bold text-gray-900">Commissioning &amp; Grand Opening Photos</h3>
               <p className="text-sm text-gray-600 mt-1">
                 The project is complete. We&apos;ll add finished-site photos as they become available.

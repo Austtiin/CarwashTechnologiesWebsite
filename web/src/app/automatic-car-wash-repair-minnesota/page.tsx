@@ -9,11 +9,12 @@ export const metadata: Metadata = {
     'automatic car wash repair Minnesota, car wash repair company near me, car wash repair service near me, car wash maintenance companies, car wash maintenance Minnesota, heavy duty vehicle wash repair MN',
   alternates: { canonical: '/automatic-car-wash-repair-minnesota' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'Automatic Car Wash Repair Minnesota | Service & Maintenance',
     description:
       'Emergency repair, troubleshooting, preventive maintenance, and parts support across the upper Midwest.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/automatic-car-wash-repair-minnesota',
+    url: 'https://www.carwashtechnologiesmn.com/automatic-car-wash-repair-minnesota',
   },
   twitter: {
     card: 'summary_large_image',

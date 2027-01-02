@@ -9,11 +9,12 @@ export const metadata: Metadata = {
     'car wash builders Minnesota, car wash installation companies, carwash builder MN, car wash construction Minnesota, turnkey carwash builder, car wash contractor Minnesota, car wash systems MN, automated car wash builder',
   alternates: { canonical: '/car-wash-builders-minnesota' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'Car Wash Builders Minnesota | Design-Build & Installation',
     description:
       'Turnkey car wash builders for new construction, retrofits, and Midwest installations across multiple wash formats.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/car-wash-builders-minnesota',
+    url: 'https://www.carwashtechnologiesmn.com/car-wash-builders-minnesota',
   },
   twitter: {
     card: 'summary_large_image',

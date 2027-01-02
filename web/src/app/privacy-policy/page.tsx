@@ -2,7 +2,7 @@
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Carwash Technologies',
+  title: 'Privacy Policy',
   description: 'Privacy Policy for Carwash Technologies - Learn how we collect, use, and protect your personal information.',
   alternates: { canonical: '/privacy-policy' },
 };
@@ -33,8 +33,8 @@ export default function PrivacyPolicyPage() {
               Carwash Technologies (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to protecting your privacy. 
               This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you 
               visit our website{' '}
-              <a href="https://www.carwashtechnologies.com" className="text-blue-600 hover:underline">
-                www.carwashtechnologies.com
+              <a href="https://www.carwashtechnologiesmn.com" className="text-blue-700 underline">
+                www.carwashtechnologiesmn.com
               </a>{' '}
               and when you use our services.
             </p>
@@ -120,7 +120,7 @@ export default function PrivacyPolicyPage() {
                 href="https://privacy.microsoft.com/en-us/privacystatement"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 hover:underline"
+                className="text-blue-700 underline"
               >
                 Microsoft Privacy Statement
               </a>.
@@ -132,7 +132,7 @@ export default function PrivacyPolicyPage() {
                 href="https://choice.microsoft.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 hover:underline"
+                className="text-blue-700 underline"
               >
                 choice.microsoft.com
               </a>.
@@ -147,7 +147,7 @@ export default function PrivacyPolicyPage() {
                 href="https://policies.google.com/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 hover:underline"
+                className="text-blue-700 underline"
               >
                 Google Privacy Policy
               </a>.
@@ -162,7 +162,7 @@ export default function PrivacyPolicyPage() {
                 href="https://privacy.microsoft.com/en-us/privacystatement"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 hover:underline"
+                className="text-blue-700 underline"
               >
                 Microsoft Privacy Statement
               </a>.
@@ -222,7 +222,7 @@ export default function PrivacyPolicyPage() {
             </ul>
             <p className="text-gray-700">
               To exercise these rights, please contact us at{' '}
-              <a href="tel:612-408-9010" className="text-blue-600 hover:underline">
+              <a href="tel:612-408-9010" className="text-blue-700 underline">
                 (612) 408-9010
               </a>.
             </p>
@@ -264,7 +264,7 @@ export default function PrivacyPolicyPage() {
               <p className="text-gray-700">Forest Lake, MN 55025</p>
               <p className="text-gray-700 mt-2">
                 Phone:{' '}
-                <a href="tel:612-408-9010" className="text-blue-600 hover:underline">
+                <a href="tel:612-408-9010" className="text-blue-700 underline">
                   (612) 408-9010
                 </a>
               </p>

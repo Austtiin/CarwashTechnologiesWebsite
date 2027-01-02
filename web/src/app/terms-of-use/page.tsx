@@ -2,7 +2,7 @@
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Terms of Use | Carwash Technologies',
+  title: 'Terms of Use',
   description: 'Terms of Use for Carwash Technologies - Terms and conditions for using our website and services.',
   alternates: { canonical: '/terms-of-use' },
 };
@@ -31,8 +31,8 @@ export default function TermsOfUsePage() {
             <h2 className="text-2xl font-bold text-gray-900 mb-4">1. Acceptance of Terms</h2>
             <p className="text-gray-700 mb-4">
               Welcome to Carwash Technologies. By accessing or using our website at{' '}
-              <a href="https://www.carwashtechnologies.com" className="text-blue-600 hover:underline">
-                www.carwashtechnologies.com
+              <a href="https://www.carwashtechnologiesmn.com" className="text-blue-700 underline">
+                www.carwashtechnologiesmn.com
               </a>
               , you agree to be bound by these Terms of Use and our Privacy Policy. If you do not agree with 
               any part of these terms, you may not use our website.
@@ -187,7 +187,7 @@ export default function TermsOfUsePage() {
             <h2 className="text-2xl font-bold text-gray-900 mb-4">10. Privacy</h2>
             <p className="text-gray-700">
               Your use of the website is also governed by our{' '}
-              <Link href="/privacy-policy" className="text-blue-600 hover:underline">
+              <Link href="/privacy-policy" className="text-blue-700 underline">
                 Privacy Policy
               </Link>
               . Please review our Privacy Policy to understand our practices regarding the collection and use 
@@ -248,7 +248,7 @@ export default function TermsOfUsePage() {
               <p className="text-gray-700">Forest Lake, MN 55025</p>
               <p className="text-gray-700 mt-2">
                 Phone:{' '}
-                <a href="tel:612-408-9010" className="text-blue-600 hover:underline">
+                <a href="tel:612-408-9010" className="text-blue-700 underline">
                   (612) 408-9010
                 </a>
               </p>

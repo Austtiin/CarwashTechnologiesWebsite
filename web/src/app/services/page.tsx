@@ -11,10 +11,11 @@ export const metadata: Metadata = {
   keywords: 'car wash services Minnesota, carwash company MN, vehicle wash services, car wash equipment sales MN, carwash chemicals Minnesota, car wash installation MN, carwash builder, car wash maintenance Minnesota, fleet wash services, semi truck wash services, car wash consulting MN, full service carwash company, Belanger PECO PDQ Sonny\'s dealer Minnesota, Vertech Labs ChemQuest Simoniz chemicals MN, Cat Pumps General Pump service Minnesota, carwash equipment Midwest, carwash chemicals Midwest',
   alternates: { canonical: '/services' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'Car Wash Services Minnesota | Equipment, Chemicals, Installation & Consulting',
     description: 'Full-service carwash company in MN - equipment, chemicals, installation, maintenance, and consulting for all vehicle wash types.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/services',
+    url: 'https://www.carwashtechnologiesmn.com/services',
   },
   twitter: {
     card: 'summary_large_image',

@@ -1,6 +1,7 @@
 ﻿// src/components/Footer.tsx
 import Link from 'next/link';
 import Image from 'next/image';
+import { WASHLINK_URL } from '@/lib/links';
 
 const Footer = () => {
   return (
@@ -21,6 +22,20 @@ const Footer = () => {
             <p className="text-sm text-gray-300 font-normal mb-4 leading-relaxed">
               Providing quality car wash equipment, chemicals, and service across the Midwest since 1999.
             </p>
+            <div className="mb-5 flex max-w-56 flex-col gap-2">
+              <Link
+                href="/sds"
+                className="flex min-h-11 items-center justify-center bg-[#f0da11] px-4 text-sm font-bold text-gray-900 hover:bg-[#d0b211] transition-colors"
+              >
+                Safety Data Sheets
+              </Link>
+              <a
+                href={WASHLINK_URL}
+                className="flex min-h-11 items-center justify-center border border-white/40 px-4 text-sm font-bold text-white hover:border-[#f0da11] hover:text-[#f0da11] transition-colors"
+              >
+                WashLink Login
+              </a>
+            </div>
             <div className="space-y-2 text-sm text-white">
               <p className="font-semibold text-white">Contact Us</p>
               <a href="tel:612-408-9010" className="flex items-center gap-2 hover:text-[#f0da11] transition-colors">
@@ -41,7 +56,7 @@ const Footer = () => {
 
           {/* Services */}
           <div>
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">Services</h3>
+            <h2 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">Services</h2>
             <ul className="space-y-2">
               <li>
                 <Link href="/equipment-sales" className="text-sm text-white hover:text-[#f0da11] transition-colors">
@@ -78,7 +93,7 @@ const Footer = () => {
 
           {/* Company */}
           <div>
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">Company</h3>
+            <h2 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">Company</h2>
             <ul className="space-y-2">
               <li>
                 <Link href="/about" className="text-sm text-white hover:text-[#f0da11] transition-colors">
@@ -86,7 +101,7 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link href="/projects" className="text-sm text-white hover:text-[#f0da11] transition-colors">
+                <Link href="/projects/worlds-longest-carwash" className="text-sm text-white hover:text-[#f0da11] transition-colors">
                   Our Projects
                 </Link>
               </li>
@@ -120,7 +135,7 @@ const Footer = () => {
 
           {/* Service Areas */}
           <div>
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">Service Areas</h3>
+            <h2 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">Service Areas</h2>
             <ul className="space-y-2 text-sm text-white">
               <li className="flex items-center gap-2">
                 <svg className="w-4 h-4 text-[#f0da11]" fill="currentColor" viewBox="0 0 20 20">

@@ -8,6 +8,7 @@ import Navbar from "@/app/components/Navigation";
 import Footer from "@/app/components/Footer";
 import CookieConsent from "@/app/components/CookieConsent";
 import ConditionalAnalytics from "@/app/components/ConditionalAnalytics";
+import { SITE_URL } from "@/lib/links";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -29,7 +30,7 @@ const customFont = localFont({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.carwashtechnologies.com'),
+  metadataBase: new URL(SITE_URL),
   icons: {
     icon: [
       { url: '/icon-96.png', type: 'image/png', sizes: '96x96' },
@@ -48,9 +49,16 @@ const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: 'Carwash Technologies',
-  url: 'https://www.carwashtechnologies.com',
+  url: SITE_URL,
   telephone: '+1-612-408-9010',
-  image: 'https://www.carwashtechnologies.com/logos/logoCWT.webp',
+  image: `${SITE_URL}/logos/logoCWT.webp`,
+  foundingDate: '1999',
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '08:00',
+    closes: '17:00',
+  },
   address: {
     '@type': 'PostalAddress',
     streetAddress: '322 19th St. SW',
@@ -100,8 +108,9 @@ export default function RootLayout({
         {/* Conditional Google Analytics - only loads with consent */}
         <ConditionalAnalytics />
         
+        <a href="#content" className="skip-link">Skip to main content</a>
         <Navbar />
-        <main className="grow w-full pt-14 sm:pt-16 lg:pt-17">
+        <main id="content" tabIndex={-1} className="grow w-full pt-14 sm:pt-16 lg:pt-17">
           <div className="w-full max-w-none">
             {children}
           </div>

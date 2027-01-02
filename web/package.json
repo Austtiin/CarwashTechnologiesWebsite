@@ -9,7 +9,7 @@
     "optimize:images": "node ../scripts/optimize-site-images.js",
     "generate-pdfs": "node ../scripts/generate-pdf-list.js",
     "prebuild": "npm run generate-pdfs && npm run optimize:images",
-    "dev": "npm run generate-pdfs && next dev --webpack",
+    "dev": "npm run generate-pdfs && npm run optimize:images && next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint .",

@@ -13,10 +13,11 @@ export const metadata: Metadata = {
   keywords: 'car wash equipment Minnesota, carwash parts supplier MN, automated car wash machine Minnesota, car wash automation equipment supplier minnesota, car wash blowers Minnesota, self service carwash parts Minnesota, gas station carwash equipment, heavy duty carwash equipment, express carwash equipment MN, touchless carwash systems Minnesota, carwash equipment parts supplier, car wash parts distributor MN, carwash parts warehouse Minnesota, tunnel wash equipment, conveyor carwash systems, in bay automatic equipment, automatic carwash machines, self serve bay equipment, semi truck wash equipment MN, fleet wash equipment Minnesota, bus wash systems, RV wash equipment, heavy equipment wash, municipal carwash equipment, commercial carwash equipment, industrial wash systems, car dealership carwash equipment, convenience store carwash systems, retrofit carwash equipment, carwash modernization equipment, carwash pumps Minnesota, Cat Pumps dealer MN, Cat Pumps parts Minnesota, General Pump dealer MN, General Pump parts Minnesota, carwash motors, carwash nozzles, spray arches, carwash dryers, water reclaim systems, Belanger dealer Minnesota, PECO dealer Minnesota, PDQ dealer Minnesota, Sonnys dealer Minnesota, AVW equipment Minnesota, D&S Car Wash Supply dealer Minnesota, D&S IQ Self Wash, Eurovac car wash vacuum Minnesota, car wash central vacuum system, car wash vacuum arches, InterClean dealer Minnesota, gantry systems, touchfree equipment, friction equipment',
   alternates: { canonical: '/equipment-sales' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'Car Wash Equipment & Parts | Gas Station, Self-Service, Heavy Duty Systems',
     description: 'Comprehensive car wash equipment and parts: gas station carwash systems, self-service parts, heavy duty truck wash, touchless systems, tunnels, and all accessories.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/equipment-sales',
+    url: 'https://www.carwashtechnologiesmn.com/equipment-sales',
   },
   twitter: {
     card: 'summary_large_image',
@@ -198,7 +199,7 @@ export default async function EquipmentSales() {
               <div className="w-8 h-px bg-[#f0da11]" />
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
-              Trusted Equipment <span className="text-[#f0da11]">Partners</span>
+              Trusted Equipment <span className="text-[#7a6a00]">Partners</span>
             </h2>
             <p className="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto">
               Authorized dealer and partner for Belanger, PECO, PDQ, Sonny&apos;s, AVW, InterClean, D&amp;S Car Wash Supply, and Eurovac - industry-leading car wash equipment manufacturers trusted across the Midwest. We also supply Cat Pumps and General Pump systems for self-serve and fleet wash operations.
@@ -249,7 +250,7 @@ export default async function EquipmentSales() {
               <div className="w-8 h-px bg-[#f0da11]" />
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
-              Explore Featured <span className="text-[#f0da11]">Equipment</span>
+              Explore Featured <span className="text-[#7a6a00]">Equipment</span>
             </h2>
             <p className="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto">
               Specs, bay requirements, features, and brochures for our most popular systems.

@@ -9,11 +9,12 @@ export const metadata: Metadata = {
     'automated car wash machine Minnesota, car wash automation equipment supplier Minnesota, car wash blowers near me, automated car wash equipment, in bay automatic car wash Minnesota, car wash systems MN',
   alternates: { canonical: '/automated-car-wash-equipment-minnesota' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'Automated Car Wash Equipment Minnesota | Systems & Parts',
     description:
       'Automatic wash systems, dryers, blowers, parts, and controls with local Midwest support.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/automated-car-wash-equipment-minnesota',
+    url: 'https://www.carwashtechnologiesmn.com/automated-car-wash-equipment-minnesota',
   },
   twitter: {
     card: 'summary_large_image',

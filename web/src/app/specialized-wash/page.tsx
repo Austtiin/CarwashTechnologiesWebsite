@@ -12,10 +12,11 @@ export const metadata: Metadata = {
     'parts washer Minnesota, industrial wash systems, custom carwash build, process line wash, agricultural equipment wash, rail transit wash systems, specialized wash equipment MN',
   alternates: { canonical: '/specialized-wash' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'Specialized & Custom Wash Systems',
     description: 'Custom-engineered wash systems for parts, process lines, and one-off industrial builds.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/specialized-wash',
+    url: 'https://www.carwashtechnologiesmn.com/specialized-wash',
   },
 };
 

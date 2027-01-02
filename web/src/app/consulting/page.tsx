@@ -12,10 +12,11 @@ export const metadata: Metadata = {
   keywords: 'car wash consulting Minnesota, carwash consultant MN, gas station carwash consulting, gas station wash planning Minnesota, convenience store carwash consultant, c-store wash design MN, self service carwash consulting Minnesota, self serve bay planning MN, express carwash consulting Minnesota, express tunnel planning, heavy duty carwash consulting, truck wash design consultant Minnesota, car dealership carwash planning MN, touchless carwash consulting, commercial carwash consultant Minnesota, industrial wash planning, municipal carwash consulting, fleet wash consulting MN, carwash builder consulting Minnesota, new carwash planning MN, carwash site development Minnesota, carwash feasibility study, carwash ROI analysis, carwash business plan consulting, equipment selection consulting, carwash layout design, carwash construction consulting MN, turnkey carwash planning, carwash operational consulting Minnesota, carwash profitability consulting',
   alternates: { canonical: '/consulting' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'Car Wash Consulting | Gas Station, Self-Service, Heavy Duty Planning',
     description: 'Expert carwash consulting: gas station carwash planning, self-service design, heavy duty truck wash, express tunnel layout, ROI analysis, and site development.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/consulting',
+    url: 'https://www.carwashtechnologiesmn.com/consulting',
   },
   twitter: {
     card: 'summary_large_image',

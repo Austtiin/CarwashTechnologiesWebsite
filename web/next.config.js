@@ -5,8 +5,12 @@ const nextConfig = {
   output: 'export',
   trailingSlash: true,
   reactStrictMode: true,
+  // Static export has no image server, so sizes are pre-generated (see image-loader.ts).
   images: {
-    unoptimized: true,
+    loader: 'custom',
+    loaderFile: './src/lib/image-loader.ts',
+    deviceSizes: [640, 960, 1280, 1920],
+    imageSizes: [96, 256, 384],
   },
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',

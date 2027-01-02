@@ -5,18 +5,19 @@ import { Metadata } from 'next';
 import CallToActionNew from '../../components/ui/CallToActionNew';
 
 export const metadata: Metadata = {
-  title: 'PDQ LaserWash 360 Plus | Touchless In-Bay Automatic | Carwash Technologies MN',
+  title: 'PDQ LaserWash 360 Plus | Touchless In-Bay Automatic',
   description:
     'PDQ LaserWash 360 Plus touchless in-bay automatic car wash system. Available from Carwash Technologies - authorized PDQ dealer in Minnesota. Smart 360 technology, open bay design, bay requirements from 28\'4" L × 13\'6" W × 10\'6" H. Ideal for gas stations, c-stores, and car dealerships.',
   keywords:
     'PDQ LaserWash 360 Plus, PDQ dealer Minnesota, touchless in-bay automatic Minnesota, PDQ car wash MN, LaserWash 360 Plus dealer, in-bay automatic car wash Minnesota, touchless car wash system MN, car wash equipment dealer Minnesota, PDQ distributor MN, automated car wash machine Minnesota, gas station car wash system, car dealership car wash installation, in-bay touchless system',
   alternates: { canonical: '/equipment-sales/pdq-laserwash-360-plus' },
   openGraph: {
+    images: ['/share-card.jpg'],
     title: 'PDQ LaserWash 360 Plus | Touchless In-Bay Automatic | Carwash Technologies',
     description:
       'Authorized PDQ dealer in Minnesota. LaserWash 360 Plus - the industry-leading touchless in-bay automatic for gas stations, c-stores, and car dealerships.',
     type: 'website',
-    url: 'https://www.carwashtechnologies.com/equipment-sales/pdq-laserwash-360-plus',
+    url: 'https://www.carwashtechnologiesmn.com/equipment-sales/pdq-laserwash-360-plus',
   },
 };
 
@@ -32,7 +33,7 @@ const productSchema = {
     seller: {
       '@type': 'LocalBusiness',
       name: 'Carwash Technologies',
-      url: 'https://www.carwashtechnologies.com',
+      url: 'https://www.carwashtechnologiesmn.com',
       telephone: '+1-612-408-9010',
     },
     availability: 'https://schema.org/InStock',
@@ -265,7 +266,7 @@ export default function PDQLaserWash360PlusPage() {
               <div className="w-2.5 h-2.5 rounded-full bg-slate-600" />
               <div className="w-2.5 h-2.5 rounded-full bg-slate-600" />
               <div className="w-2.5 h-2.5 rounded-full bg-slate-600" />
-              <span className="ml-2 text-xs text-slate-500 font-mono tracking-wide">PDQ LaserWash® 360 Plus - Dimensional Reference</span>
+              <span className="ml-2 text-xs text-slate-400 font-mono tracking-wide">PDQ LaserWash® 360 Plus - Dimensional Reference</span>
             </div>
             <div className="bg-[#081120] p-4 sm:p-6 overflow-x-auto">
               <svg viewBox="0 0 800 230" xmlns="http://www.w3.org/2000/svg" className="w-full min-w-[480px]" role="img" aria-label="PDQ LaserWash 360 Plus dimensional diagram - side elevation and front section views">
@@ -370,7 +371,7 @@ export default function PDQLaserWash360PlusPage() {
                   ))}
                 </tbody>
               </table>
-              <p className="text-xs text-slate-600 mt-3">*Does not include off-board dryers.</p>
+              <p className="text-xs text-slate-400 mt-3">*Does not include off-board dryers.</p>
             </div>
             <div className="bg-slate-900 rounded-xl border border-slate-700 p-6">
               <h3 className="font-bold text-white mb-4 text-sm uppercase tracking-wide">Floor-Mounted Configuration</h3>
@@ -388,7 +389,7 @@ export default function PDQLaserWash360PlusPage() {
                   ))}
                 </tbody>
               </table>
-              <p className="text-xs text-slate-600 mt-3">*Does not include off-board dryers.</p>
+              <p className="text-xs text-slate-400 mt-3">*Does not include off-board dryers.</p>
             </div>
           </div>
           <p className="text-center text-sm text-slate-500 mt-5">
